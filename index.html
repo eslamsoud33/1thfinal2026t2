@@ -188,39 +188,37 @@
         const formatReason = (text) => {
             if (!text) return text;
             
-            // قاموس الكلمات الهامة (شخصيات، مدن، دول، مصطلحات) لتمييزها تلقائياً بدون أقواس
             const keywords = [
                 // شخصيات
-                "حمورابي", "سرجون الأول", "سرجون الثاني", "نبوخذ نصر الثاني", "نبوخذ نصر", "سنحاريب", "سولون", "بركليس", "فيليب الثاني", "الإسكندر الأكبر", "الإسكندر", "بطلميوس الأول", "بطلميوس الثاني", "بطلميوس الثالث", "بطلميوس الرابع", "بطلميوس الخامس", "بطلميوس", "كليوباترا السابعة", "كليوباترا", "يوليوس قيصر", "أنطونيوس", "أكتافيوس", "أغسطس", "قسطنطين الأول", "قسطنطين", "دقلديانوس", "نيرون", "ثيودوسيوس", "عمرو بن العاص", "البابا بنيامين", "هوميروس", "بوليبيوس", "استرابون", "أرشميدس", "إقليدس", "إراتوستينس", "هيروفيلوس", "سقراط", "أفلاطون", "أرسطو", "مانيتون", "أجاثوكليس", "نخاو", "سنفرو", "تحتمس الثالث", "رمسيس الثاني", "إخناتون", "كورش", "مينوس",
+                "حمورابي", "سرجون الأول", "سرجون الثاني", "نبوخذ نصر الثاني", "نبوخذ نصر", "سنحاريب", "سولون", "بركليس", "فيليب الثاني", "الإسكندر الأكبر", "الإسكندر", "بطلميوس الأول", "بطلميوس الثاني", "بطلميوس الثالث", "بطلميوس الرابع", "بطلميوس الخامس", "بطلميوس", "كليوباترا السابعة", "كليوباترا", "يوليوس قيصر", "قيصر", "أنطونيوس", "أكتافيوس", "أغسطس", "قسطنطين الأول", "قسطنطين", "دقلديانوس", "نيرون", "ثيودوسيوس", "عمرو بن العاص", "البابا بنيامين", "بنيامين", "هوميروس", "بوليبيوس", "استرابون", "أرشميدس", "إقليدس", "إراتوستينس", "هيروفيلوس", "سقراط", "أفلاطون", "أرسطو", "مانيتون", "أجاثوكليس", "نخاو", "سنفرو", "تحتمس الثالث", "رمسيس الثاني", "إخناتون", "كورش", "مينوس",
                 // جغرافيا وأمم
-                "بلاد الرافدين", "العراق", "الرافدين", "بابل", "نينوى", "سومر", "السومريين", "الآشوريين", "الكلدانيين", "أور", "لكش", "أكد", "آشور", "مصر", "المصريين", "المصري", "المصرية", "فينيقيا", "الفينيقيين", "الفينيقية", "بلاد الشام", "الشام", "صور", "صيدا", "جبيل", "أوغاريت", "قرطاجة", "أثينا", "إسبرطة", "مقدونيا", "المقدونيين", "اليونان", "اليونانيين", "اليونانية", "الإغريق", "الإغريقية", "روما", "الرومان", "الرومانية", "الرومانيين", "شبه الجزيرة الإيطالية", "إيطاليا", "شبه الجزيرة العربية", "البحر المتوسط", "البحر الأبيض المتوسط", "البحر الأحمر", "آسيا الصغرى", "كريت", "قبرص", "راقودة", "فاروس", "الإسكندرية", "بطلميس", "نقراطيس", "أنطينوبوليس", "طيبة", "قادش", "أوليمبيا", "الدلتا", "الصعيد", "سيناء", "بيلوبونيز", "الهند", "فارس", "الفرس", "الفارسية", "أوروبا", "إفريقيا", "آسيا",
+                "بلاد الرافدين", "العراق", "الرافدين", "بابل", "نينوى", "سومر", "أكد", "آشور", "مصر", "فينيقيا", "بلاد الشام", "الشام", "صور", "صيدا", "جبيل", "أوغاريت", "قرطاجة", "أثينا", "إسبرطة", "مقدونيا", "اليونان", "الإغريق", "روما", "شبه الجزيرة الإيطالية", "إيطاليا", "شبه الجزيرة العربية", "البحر المتوسط", "البحر الأبيض المتوسط", "البحر الأحمر", "آسيا الصغرى", "كريت", "قبرص", "راقودة", "فاروس", "الإسكندرية", "بطلميس", "نقراطيس", "أنطينوبوليس", "طيبة", "قادش", "أوليمبيا", "الدلتا", "الصعيد", "سيناء", "بيلوبونيز", "الهند", "فارس", "الفرس", "أوروبا", "إفريقيا", "آسيا",
                 // معبودات
                 "شمش", "عشتار", "إيل", "بعل", "أدونيس", "أذون", "إيزيس", "أوزوريس", "ست", "آمون", "زيوس", "سرابيس",
                 // مصطلحات
-                "الزاقورات", "زاقورات", "الكتابة المسمارية", "المسمارية", "الأبجدية", "الهيروغليفية", "الهلينستية", "الحضارة الهلينستية", "الأرستقراطية", "الديمقراطية", "الجمهورية", "الإمبراطورية", "قنصلين", "نقباء العامة", "مجلس الشيوخ", "جمعية القبائل", "الجمعية الشعبية", "الرقباء الشعبيون", "الألواح الاثني عشر", "مرسوم ميلان", "ضريبة الرأس", "السخرة", "أراضي الهبات", "أراضي المدن", "الإقطاعات العسكرية", "البارثنون", "الكولوسيوم", "أقواس النصر", "عمود تراجان", "حدائق بابل المعلقة", "قصة الطوفان", "الإلياذة والأوديسة", "الحروب البونية", "دويلات المدن"
-            ].sort((a, b) => b.length - a.length); // ترتيب تنازلي لضمان التقاط الكلمات المركبة أولاً
+                "الزاقورات", "زاقورات", "الكتابة المسمارية", "المسمارية", "الأبجدية", "الهيروغليفية", "الحضارة الهلينستية", "الهلينستية", "الأرستقراطية", "الديمقراطية", "الجمهورية", "الإمبراطورية", "إمبراطورية", "قنصلين", "نقباء العامة", "مجلس الشيوخ", "جمعية القبائل", "الجمعية الشعبية", "الرقباء الشعبيون", "الألواح الاثني عشر", "مرسوم ميلان", "ضريبة الرأس", "السخرة", "أراضي الهبات", "أراضي المدن", "الإقطاعات العسكرية", "البارثنون", "الكولوسيوم", "أقواس النصر", "عمود تراجان", "حدائق بابل المعلقة", "قصة الطوفان", "الإلياذة والأوديسة", "الحروب البونية", "دويلات المدن", "طبقة", "عامة", "أشراف", "عبيد", "كهنة"
+            ].sort((a, b) => b.length - a.length);
 
             const kwPattern = keywords.join('|');
-            // التعبير النمطي: 1. أقواس 2. أرقام/تواريخ 3. الكلمات المفتاحية مع السوابق (و، ف، ب، ك، ل، ال)
-            const regex = new RegExp(`(\\(.*?\\)|«.*?»|[0-9٠-٩]+(?:\\s*(?:ق\\.م\\.?|م\\.?))?|(?:(?:[وفبكل]|ال)*)(?:${kwPattern}))`, 'g');
+            // تم تعديل التعبير النمطي ليشمل اللواحق (ية، ين، ون، يين... إلخ) مع ضمان عدم القطع
+            const regex = new RegExp(`(\\(.*?\\)|«.*?»|[0-9٠-٩]+(?:\\s*(?:ق\\.م\\.?|م\\.?))?|(?:(?:[وفبكل]|ال)*)(?:${kwPattern})(?:ات|ين|ون|يين|ويين|ية|ي|ة|ا)?(?![\\u0621-\\u064A]))`, 'g');
             
             const parts = text.split(regex);
             return parts.map((part, i) => {
                 if (!part) return null;
-                if (part.startsWith('(') && part.endsWith(')')) {
-                    return <span key={i} className="text-secondary font-black bg-secondaryLight dark:bg-pink-900/30 px-1.5 py-0.5 rounded mx-1 leading-relaxed inline-block mb-1 shadow-sm">{part.slice(1, -1)}</span>;
-                }
-                if (part.startsWith('«') && part.endsWith('»')) {
-                    return <span key={i} className="text-primary font-black bg-primaryLight dark:bg-blue-900/30 px-1.5 py-0.5 rounded mx-1 leading-relaxed inline-block mb-1 shadow-sm">{part}</span>;
-                }
-                if (/^[0-9٠-٩]+/.test(part)) {
-                    return <span key={i} className="text-amber-600 dark:text-amber-400 font-black px-1.5 mx-1 bg-amber-50 dark:bg-amber-900/20 rounded inline-block mb-1 shadow-sm border border-amber-100 dark:border-amber-800" dir="ltr">{part}</span>;
-                }
                 
-                // التحقق من الكلمات التلقائية بدون أقواس
-                let cleanPart = part.replace(/^(?:[وفبكل]|ال)+/, '');
-                if (keywords.includes(cleanPart) || keywords.includes(part)) {
-                    return <span key={i} className="text-indigo-600 dark:text-indigo-400 font-black bg-indigo-50 dark:bg-indigo-900/30 px-1.5 py-0.5 rounded mx-1 leading-relaxed inline-block mb-1 shadow-sm border border-indigo-100 dark:border-indigo-800">{part}</span>;
+                // إزالة الإطارات والخلفيات، فقط تلوين النص وجعله بارزاً
+                if (i % 2 === 1) {
+                    if (part.startsWith('(') && part.endsWith(')')) {
+                        return <span key={i} className="text-secondary font-black mx-1">{part.slice(1, -1)}</span>;
+                    }
+                    if (part.startsWith('«') && part.endsWith('»')) {
+                        return <span key={i} className="text-primary font-black mx-1">{part}</span>;
+                    }
+                    if (/^[0-9٠-٩]+/.test(part)) {
+                        return <span key={i} className="text-amber-600 dark:text-amber-400 font-black mx-1" dir="ltr">{part}</span>;
+                    }
+                    return <span key={i} className="text-indigo-600 dark:text-indigo-400 font-black mx-1">{part}</span>;
                 }
                 
                 return part;
@@ -1137,13 +1135,15 @@
                                     <Icons.Cap />
                                 </div>
                                 <div className="flex flex-col justify-center gap-1">
-                                    <div className="flex flex-row items-center gap-1.5 md:gap-2 text-primary dark:text-white">
-                                        <span className="font-black text-lg md:text-2xl text-secondary">موسوعة</span>
-                                        <span className="font-bold text-base md:text-xl">الكنز التعليمي</span>
+                                    <div className="flex flex-row items-center gap-1 text-primary dark:text-white">
+                                        <span className="font-black text-sm md:text-2xl text-secondary">موسوعة</span>
+                                        <span className="font-bold text-xs md:text-xl">الكنز التعليمي</span>
                                     </div>
                                     <div className="flex flex-col items-start leading-tight mt-1">
-                                        <span className="text-base md:text-lg font-bold text-secondary">رؤية وإعداد</span>
-                                        <span className="text-lg md:text-xl font-black text-primary dark:text-white animate-text-pulse">أ/ إسلام سعود</span>
+                                        <div className="flex flex-row items-center gap-1">
+                                            <span className="text-[10px] md:text-lg font-bold text-secondary">رؤية وإعداد</span>
+                                            <span className="text-xs md:text-xl font-black text-primary dark:text-white animate-text-pulse">أ/ إسلام سعود</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1300,6 +1300,14 @@
                 window.addEventListener('resize', handleResize);
                 return () => window.removeEventListener('resize', handleResize);
             }, []);
+
+            // مسح الشاشة تلقائياً عند إغلاق/إلغاء تفعيل أداة القلم
+            useEffect(() => {
+                if (!isActive && ctxRef.current && canvasRef.current) {
+                    ctxRef.current.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
+                    strokePointsRef.current = [];
+                }
+            }, [isActive]);
 
             const startDrawing = (e) => {
                 if (!isActive) return;
